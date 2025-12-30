@@ -1,0 +1,178 @@
+/* src/components/WaferMap.css */
+
+.wafer-map-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    /* 為了讓圖例絕對定位 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    overflow: hidden;
+}
+
+.wafer-disk {
+    position: relative;
+    /* 關鍵修改：以高度為基準，強制 1:1 比例，確保是正圓 */
+    height: 92%;
+    /* 留一點邊距 */
+    aspect-ratio: 1 / 1;
+    width: auto;
+    margin: auto;
+    /* 水平置中 */
+
+    background-color: #f1f5f9;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 4%;
+}
+
+/* --- 物理切邊 --- */
+.wafer-flat-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 32%;
+    height: 3%;
+    background-color: #1e293b;
+    z-index: 5;
+}
+
+.wafer-flat-left {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 22%;
+    width: 1.5%;
+    background-color: #1e293b;
+    z-index: 5;
+}
+
+/* Grid 網格 */
+.wafer-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(15, 1fr);
+    gap: 2px;
+    width: 100%;
+    height: 100%;
+}
+
+/* Die 樣式 */
+.wafer-die {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.wafer-die span {
+    /* span scaling removed */
+    transform: scale(1);
+}
+
+/* Hover 效果 */
+.wafer-die:hover {
+    transform: scale(2);
+    z-index: 50;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    font-size: 16px;
+    border: 1px solid white;
+}
+
+/* 狀態顏色 */
+.die-status-error {
+    background-color: #ef4444;
+    color: white;
+    border-color: #b91c1c;
+}
+
+.die-status-warning {
+    background-color: #fbbf24;
+    color: black;
+    border-color: #d97706;
+}
+
+.die-status-ok {
+    background-color: #86efac;
+    color: #064e3b;
+    border-color: #22c55e;
+}
+
+.die-status-special {
+    background-color: #dc2626;
+    color: white;
+    border-color: #991b1b;
+    box-shadow: 0 0 0 1px #fff;
+}
+
+/* 選中狀態 */
+.die-selected {
+    transform: scale(1.6);
+    z-index: 40;
+    box-shadow: 0 0 0 2px #3b82f6, 0 4px 6px rgba(0, 0, 0, 0.2);
+    font-size: 16px;
+}
+
+.die-selected::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border: 1px solid white;
+    border-radius: 2px;
+}
+
+/* --- 改動：圖例移至右側空白處 --- */
+.wafer-legend {
+    position: absolute;
+    /* 往右下角推到底，只留一點點縫隙 */
+    right: 4px;
+    bottom: 4px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    /* 間距縮小一點，讓整體體積變小 */
+
+    font-size: 10px;
+    /* 字體保持小巧 */
+    color: #94a3b8;
+    font-family: monospace;
+
+    /* 背景透明度稍微調高，避免遮擋太多 */
+    background-color: rgba(15, 23, 42, 0.6);
+    padding: 0.5rem;
+    border-radius: 0.375rem;
+    border: 1px solid rgba(51, 65, 85, 0.5);
+
+    z-index: 60;
+    backdrop-filter: blur(2px);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.legend-color-box {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 2px;
+}
